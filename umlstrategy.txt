@@ -1,0 +1,31 @@
+@startuml
+title Strategy - сортування списку
+
+interface SortingStrategy {
+    +sort(numbers)
+}
+
+class AscendingSort {
+    +sort(numbers)
+}
+
+class DescendingSort {
+    +sort(numbers)
+}
+
+class EvenFirstSort {
+    +sort(numbers)
+}
+
+class NumberSorter {
+    -strategy
+    +set_strategy(strategy)
+    +sort_numbers(numbers)
+}
+
+SortingStrategy <|.. AscendingSort
+SortingStrategy <|.. DescendingSort
+SortingStrategy <|.. EvenFirstSort
+NumberSorter o--> SortingStrategy : використовує
+
+@enduml

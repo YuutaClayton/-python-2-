@@ -1,0 +1,42 @@
+@startuml
+title Decorator - персонаж з додатковими можливостями
+
+interface Character {
+    +get_description()
+    +get_power()
+}
+
+class Warrior {
+    +get_description()
+    +get_power()
+}
+
+abstract class CharacterDecorator {
+    -character
+    +get_description()
+    +get_power()
+}
+
+class SwordDecorator {
+    +get_description()
+    +get_power()
+}
+
+class ShieldDecorator {
+    +get_description()
+    +get_power()
+}
+
+class MagicRingDecorator {
+    +get_description()
+    +get_power()
+}
+
+Character <|.. Warrior
+Character <|.. CharacterDecorator
+CharacterDecorator o--> Character : обгортає
+CharacterDecorator <|-- SwordDecorator
+CharacterDecorator <|-- ShieldDecorator
+CharacterDecorator <|-- MagicRingDecorator
+
+@enduml

@@ -1,0 +1,27 @@
+@startuml
+title Mediator - чат між користувачами
+
+interface ChatMediator {
+    +add_user(user)
+    +send_message(sender, message)
+}
+
+class ChatRoom {
+    -name
+    -users
+    +add_user(user)
+    +send_message(sender, message)
+}
+
+class User {
+    -name
+    -chat_room
+    +send(message)
+    +receive(sender_name, message)
+}
+
+ChatMediator <|.. ChatRoom
+ChatRoom o--> User : зберігає учасників
+User --> ChatMediator : надсилає через посередника
+
+@enduml

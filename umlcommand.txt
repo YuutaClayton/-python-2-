@@ -1,0 +1,49 @@
+@startuml
+title Command - кнопки текстового редактора
+
+interface Command {
+    +execute()
+    +undo()
+}
+
+class TextEditor {
+    -text
+    +insert_text(text)
+    +delete_last_characters(count)
+    +show()
+}
+
+class InsertTextCommand {
+    -editor
+    -text
+    +execute()
+    +undo()
+}
+
+class DeleteLastWordCommand {
+    -editor
+    -deleted_text
+    +execute()
+    +undo()
+}
+
+class Button {
+    -name
+    -command
+    -history
+    +click()
+}
+
+class EditorController {
+    -history
+    +undo_last()
+}
+
+Command <|.. InsertTextCommand
+Command <|.. DeleteLastWordCommand
+InsertTextCommand --> TextEditor : змінює
+DeleteLastWordCommand --> TextEditor : змінює
+Button o--> Command : запускає
+EditorController o--> Command : зберігає історію
+
+@enduml

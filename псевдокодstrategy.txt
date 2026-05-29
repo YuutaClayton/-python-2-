@@ -1,0 +1,41 @@
+Шаблон Strategy: псевдокод
+
+Ідея:
+Є кілька алгоритмів сортування, але контекст NumberSorter не повинен
+містити всі алгоритми всередині себе. Він працює з будь-якою стратегією,
+яка має метод sort().
+
+Псевдокод:
+
+створити інтерфейс SortingStrategy:
+    метод sort(numbers)
+
+створити клас AscendingSort:
+    метод sort(numbers):
+        повернути numbers, відсортовані за зростанням
+
+створити клас DescendingSort:
+    метод sort(numbers):
+        повернути numbers, відсортовані за спаданням
+
+створити клас EvenFirstSort:
+    метод sort(numbers):
+        повернути numbers так, щоб парні числа були першими
+
+створити клас NumberSorter:
+    поле strategy
+
+    метод set_strategy(strategy):
+        замінити поточну стратегію
+
+    метод sort_numbers(numbers):
+        повернути strategy.sort(numbers)
+
+логіка демонстрації:
+    створити список чисел
+    створити NumberSorter зі стратегією AscendingSort
+    показати результат
+    замінити стратегію на DescendingSort
+    показати результат
+    замінити стратегію на EvenFirstSort
+    показати результат

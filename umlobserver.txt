@@ -1,0 +1,34 @@
+@startuml
+title Observer - система підписок
+
+interface Subscriber {
+    +update(message)
+}
+
+class NewsChannel {
+    -name
+    -subscribers
+    +subscribe(subscriber)
+    +unsubscribe(subscriber)
+    +notify(message)
+    +publish_news(message)
+}
+
+class EmailSubscriber {
+    -name
+    -email
+    +update(message)
+}
+
+class SmsSubscriber {
+    -name
+    -phone
+    +update(message)
+}
+
+Subscriber <|.. EmailSubscriber
+Subscriber <|.. SmsSubscriber
+NewsChannel o--> Subscriber : зберігає список
+NewsChannel --> Subscriber : викликає update()
+
+@enduml

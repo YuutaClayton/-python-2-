@@ -1,0 +1,39 @@
+Шаблон Observer: псевдокод
+
+Ідея:
+Об'єкт NewsChannel не знає конкретних типів підписників.
+Він зберігає список об'єктів, які мають метод update().
+Коли з'являється нова новина, канал повідомляє всіх підписників.
+
+Псевдокод:
+
+створити інтерфейс Subscriber:
+    метод update(message)
+
+створити клас NewsChannel:
+    поле subscribers = порожній список
+
+    метод subscribe(subscriber):
+        додати subscriber до subscribers
+
+    метод unsubscribe(subscriber):
+        видалити subscriber зі списку subscribers
+
+    метод notify(message):
+        для кожного subscriber у subscribers:
+            викликати subscriber.update(message)
+
+    метод publish_news(message):
+        викликати notify(message)
+
+створити класи EmailSubscriber і SmsSubscriber:
+    реалізувати метод update(message)
+    вивести повідомлення у своєму форматі
+
+логіка демонстрації:
+    створити канал
+    створити кількох підписників
+    підписати їх на канал
+    опублікувати новину
+    відписати одного підписника
+    опублікувати ще одну новину

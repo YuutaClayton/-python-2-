@@ -1,0 +1,37 @@
+Шаблон State: псевдокод
+
+Ідея:
+Об'єкт змінює поведінку залежно від свого стану.
+Замість великої кількості умов if/elif кожен стан оформлюється окремим класом.
+
+Псевдокод:
+
+створити інтерфейс TrafficLightState:
+    метод handle(traffic_light)
+
+створити RedState:
+    handle(traffic_light):
+        вивести "стояти"
+        змінити стан на GreenState
+
+створити GreenState:
+    handle(traffic_light):
+        вивести "можна рухатися"
+        змінити стан на YellowState
+
+створити YellowState:
+    handle(traffic_light):
+        вивести "підготуватися до зупинки"
+        змінити стан на RedState
+
+створити TrafficLight:
+    поле state = RedState
+    метод set_state(state):
+        встановити новий стан
+    метод change():
+        викликати state.handle(self)
+
+логіка демонстрації:
+    створити світлофор
+    кілька разів викликати change()
+    спостерігати, як змінюється поведінка об'єкта

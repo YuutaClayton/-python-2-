@@ -1,0 +1,42 @@
+@startuml
+title Facade - домашній кінотеатр
+
+class HomeTheaterFacade {
+    -lights
+    -projector
+    -amplifier
+    -player
+    +watch_movie(movie)
+    +end_movie()
+}
+
+class Lights {
+    +dim()
+    +on()
+}
+
+class Projector {
+    +on()
+    +set_wide_screen_mode()
+    +off()
+}
+
+class Amplifier {
+    +on()
+    +set_volume(level)
+    +off()
+}
+
+class StreamingPlayer {
+    +on()
+    +play(movie)
+    +stop()
+    +off()
+}
+
+HomeTheaterFacade o--> Lights
+HomeTheaterFacade o--> Projector
+HomeTheaterFacade o--> Amplifier
+HomeTheaterFacade o--> StreamingPlayer
+
+@enduml
